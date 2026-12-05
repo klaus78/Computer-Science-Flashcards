@@ -108,7 +108,7 @@ When a device evaluates a certificate, it checks if the certificate chains back 
 </details>
 
 <details>
-  <summary>What is a Chain of Trust in Digital Certificates?</summary>
+  <summary>What is a chain of trust in digital certificates?</summary>
   <p>
     A <strong>chain of trust</strong> (or <em>certification path</em>) is a hierarchical sequence of digital certificates that links an end-entity certificate (like a website's TLS/SSL certificate) back to a trusted <strong>Root Certificate Authority (CA)</strong>. It enables browsers and operating systems to verify a certificate's authenticity without needing to pre-trust every individual certificate online.
   </p>
@@ -154,9 +154,38 @@ The **certificate lifecycle** refers to the stages a digital certificate goes th
 </details>
 
 <details>
-<summary>How does certificate revocation work, and what is the difference between a CRL (Certificate Revocation List) 
-and OCSP (Online Certificate Status Protocol)?</summary>
+  <summary>What is a Self-Signed Certificate?</summary>
+  <p>
+    A <strong>self-signed certificate</strong> is a digital certificate that is signed by the same entity whose identity it certifies, rather than by a trusted third-party <strong>Certificate Authority (CA)</strong>. In other words, the creator uses their own private key to sign their own public key.
+  </p>
+  <ul>
+    <li><strong>How it differs from CA-signed certificates:</strong> Standard certificates rely on a <em>chain of trust</em> linking back to a Root CA pre-installed in your browser. A self-signed certificate has no external chain of trust—it only vouches for itself.</li>
+    <li><strong>Browser behavior:</strong> Because browsers cannot verify the issuer against a trusted Root CA, visiting a public website with a self-signed certificate triggers a prominent security warning (e.g., <em>"Your connection is not private"</em>).</li>
+    <li><strong>Common use cases:</strong> Despite browser warnings on the public web, self-signed certificates still provide full encryption and are widely used in local development environments (<code>localhost</code>), internal corporate intranets, IoT devices, and testing pipelines where paying for or managing a public CA certificate is unnecessary.</li>
+  </ul>
+</details>
 
+<details>
+  <summary>How does certificate revocation work, and what is the difference between a CRL and OCSP?</summary>
+  <strong>Certificate revocation</strong> is the process of invalidating a digital certificate before its scheduled expiration date, typically because its private key was compromised, the certificate was mis-issued, or the domain changed ownership. When a Certificate Authority (CA) revokes a certificate, it publishes that status so browsers and clients know not to trust it.
+  <br><br>
+  There are two primary mechanisms clients use to check whether a certificate has been revoked:
+  <ul>
+    <li>
+      <strong>CRL (Certificate Revocation List):</strong> A periodically published, digitally signed blacklist containing the serial numbers of all revoked certificates issued by a CA.
+      <ul>
+        <li><em>How it works:</em> The client downloads the entire list from a URL embedded in the certificate and searches it locally for the certificate's serial number.</li>
+        <li><em>Drawbacks:</em> CRLs can grow very large, consuming bandwidth and slowing down connections. Updates are also delayed until the next scheduled list publication.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>OCSP (Online Certificate Status Protocol):</strong> A real-time query protocol that checks the status of a single specific certificate.
+      <ul>
+        <li><em>How it works:</em> The client sends the certificate's serial number directly to the CA's OCSP responder server, which replies immediately with <code>good</code>, <code>revoked</code>, or <code>unknown</code>.</li>
+        <li><em>Drawbacks & OCSP Stapling:</em> Direct OCSP queries add latency to the TLS handshake and raise privacy concerns because the CA sees which sites a user visits. To solve this, <strong>OCSP Stapling</strong> allows the web server itself to fetch the signed OCSP response periodically and "staple" it directly to the TLS handshake.</li>
+      </ul>
+    </li>
+  </ul>
 </details>
 
 <details>
