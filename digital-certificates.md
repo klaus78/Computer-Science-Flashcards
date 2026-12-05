@@ -107,6 +107,20 @@ Devices trust a CA because operating systems and web browsers come pre-installed
 When a device evaluates a certificate, it checks if the certificate chains back to one of these pre-approved root authorities. If the chain leads to a root stored in the device's trusted list, the device implicitly trusts the connection.
 </details>
 
+<details>
+  <summary>What is a Chain of Trust in Digital Certificates?</summary>
+  <p>
+    A <strong>chain of trust</strong> (or <em>certification path</em>) is a hierarchical sequence of digital certificates that links an end-entity certificate (like a website's TLS/SSL certificate) back to a trusted <strong>Root Certificate Authority (CA)</strong>. It enables browsers and operating systems to verify a certificate's authenticity without needing to pre-trust every individual certificate online.
+  </p>
+  <ul>
+    <li><strong>Root Certificate (Trust Anchor):</strong> A self-signed certificate pre-installed in your device's trust store. Kept offline for security, it signs intermediate certificates rather than end-user ones.</li>
+    <li><strong>Intermediate Certificate(s):</strong> Signed by the Root CA, acting as a protective buffer that handles the day-to-day signing of public certificates.</li>
+    <li><strong>Leaf / End-Entity Certificate:</strong> The certificate issued to a specific domain or server (e.g., <code>example.com</code>), signed by an Intermediate CA.</li>
+  </ul>
+  <p>
+    <strong>How it works:</strong> When connecting to a site, your browser verifies the Leaf certificate's cryptographic signature using the Intermediate CA's public key, then verifies the Intermediate certificate using the Root CA's public key. Once it matches a Root certificate in its local trust store, the connection is trusted.
+  </p>
+</details>
 
 <details>
 <summary>What are the steps to check the validity of a certificate?</summary>
