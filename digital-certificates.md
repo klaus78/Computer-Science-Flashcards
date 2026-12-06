@@ -26,14 +26,14 @@ Recommendation X.509 was drafted throughout the mid-1980s and officially publish
 
 <details>
 <summary>What is the core technology behind digital certificates?</summary>
-The core technology behind digital certificates is the Public Key Infrastructure (PKI).
+The core technology behind digital certificates is the <strong>Public Key Infrastructure (PKI)</strong>.
 
 Public key infrastructure is based on asymmetric cryptography and cryptographic hashing.
 </details>
 
 <details>
 <summary>What is the anatomy of a digital certificate?</summary>
-A **certificate** is divided into three main parts:
+A <strong>digital certificate</strong> is divided into three main parts:
 
 - **TBSCertificate ("To Be Signed")**: it contains the core of the certificate, including identity, keys, constraints, and validity
 - **SignatureAlgorithm**: Specifies the cryptographic algorithm used by the CA to sign the certificate (e.g., `sha256WithRSAEncryption` or `ecdsa-with-SHA256`).
@@ -41,8 +41,8 @@ A **certificate** is divided into three main parts:
 </details>
 
 <details>
-<summary>What is contained  in the "TBSCertificate" block of a digital certificate?</summary>
-The **TBSCertificate** block contains information about who the certificate is for, who issued it, and how it can be used.
+<summary>What is contained  in the <code>TBSCertificate</code> block of a digital certificate?</summary>
+The <strong>TBSCertificate</strong> block contains information about who the certificate is for, who issued it, and how it can be used.
 The detailed information is:
 
 * **Version**: Specifies the X.509 version number (v1, v2, or v3). Modern certificates are almost universally v3, which supports extensions.
@@ -65,7 +65,7 @@ The detailed information is:
 
 <details>
 <summary>What is a certificate authority (CA)? What does its main tasks?</summary>
-A **certificate authority (CA)** is a trusted organization or entity that issues certificates. 
+A <strong>certificate authority (CA)</strong> is a trusted organization or entity that issues certificates. 
 
 The main tasks of a certificate authority are:
 
@@ -92,7 +92,7 @@ The main tasks of a certificate authority are:
 
 <details>
 <summary>What is the difference between public and private CAs?</summary>
-The difference in short between public and private CAs:
+The difference between public and private CAs is:
 
 * **Public CAs** are trusted globally by all browsers and devices, used to secure public websites.
 
@@ -101,7 +101,6 @@ The difference in short between public and private CAs:
 
 <details>
 <summary>How do your devices trust a CA?</summary>
-
 Devices trust a CA because operating systems and web browsers come pre-installed with a built-in list of approved Root CAs (known as a Trust Store).
 
 When a device evaluates a certificate, it checks if the certificate chains back to one of these pre-approved root authorities. If the chain leads to a root stored in the device's trusted list, the device implicitly trusts the connection.
@@ -112,6 +111,7 @@ When a device evaluates a certificate, it checks if the certificate chains back 
   <p>
     A <strong>chain of trust</strong> (or <em>certification path</em>) is a hierarchical sequence of digital certificates that links an end-entity certificate (like a website's TLS/SSL certificate) back to a trusted <strong>Root Certificate Authority (CA)</strong>. It enables browsers and operating systems to verify a certificate's authenticity without needing to pre-trust every individual certificate online.
   </p>
+  The Three Tiers of the Chain are:
   <ul>
     <li><strong>Root Certificate (Trust Anchor):</strong> A self-signed certificate pre-installed in your device's trust store. Kept offline for security, it signs intermediate certificates rather than end-user ones.</li>
     <li><strong>Intermediate Certificate(s):</strong> Signed by the Root CA, acting as a protective buffer that handles the day-to-day signing of public certificates.</li>
