@@ -64,7 +64,7 @@ The detailed information is:
 </details>
 
 <details>
-<summary>What is a certificate authority (CA)? What does its main tasks?</summary>
+<summary>What is a certificate authority (CA)? What are its main tasks?</summary>
 A <strong>certificate authority (CA)</strong> is a trusted organization or entity that issues certificates. 
 
 The main tasks of a certificate authority are:
@@ -163,6 +163,36 @@ The **certificate lifecycle** refers to the stages a digital certificate goes th
     <li><strong>Browser behavior:</strong> Because browsers cannot verify the issuer against a trusted Root CA, visiting a public website with a self-signed certificate triggers a prominent security warning (e.g., <em>"Your connection is not private"</em>).</li>
     <li><strong>Common use cases:</strong> Despite browser warnings on the public web, self-signed certificates still provide full encryption and are widely used in local development environments (<code>localhost</code>), internal corporate intranets, IoT devices, and testing pipelines where paying for or managing a public CA certificate is unnecessary.</li>
   </ul>
+</details>
+
+
+<details>
+  <summary>What are the differences between a DV (domain validated) certificate and an EV (extended validation) certificate?</summary>
+  <p>
+    Both <strong>Domain Validated (DV)</strong> and <strong>Extended Validation (EV)</strong> SSL/TLS certificates 
+    provide the exact same level of encryption to protect data in transit over HTTPS, but they differ significantly 
+    in the level of identity verification required by the Certificate Authority (CA), issuance speed, and cost.
+  </p>
+  <ul>
+    <li>
+      <strong>Domain Validated (DV) Certificate:</strong> The CA only verifies that the applicant owns or controls 
+      the domain name (typically via an automated email, DNS record, or HTTP file check). DV certificates do not 
+      verify the identity of the organization behind the site, can be issued in minutes, and are often free 
+      (e.g., Let's Encrypt) or low-cost. They are ideal for blogs, personal websites, and small informational sites.
+    </li>
+    <li>
+      <strong>Extended Validation (EV) Certificate:</strong> The CA conducts a strict, standardized background check 
+      to verify the legal existence, physical address, operational status, and exclusive domain ownership of the 
+      organization. Because this requires manual vetting and legal documentation, issuance typically takes several 
+      days and costs significantly more. EV certificates are commonly used by banks, e-commerce platforms, and 
+      enterprises that need high organizational accountability.
+    </li>
+  </ul>
+  <p>
+    <em>Note:</em> Modern web browsers no longer display a green address bar or the company name directly next to 
+    the URL for EV certificates; users must click the browser's security/lock icon and inspect the certificate 
+    details to view the verified organization information.
+  </p>
 </details>
 
 <details>
